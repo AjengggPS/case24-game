@@ -9,6 +9,9 @@ Paket ini adalah game lengkap mandiri. Jangan menimpa folder lama. Ekstrak ke fo
 4. Setelah dialog Aris, tunggu notifikasi ponsel dinas. Buka pesan suara Hadi, lanjutkan dialog hingga selesai, lalu buka NOVA OS. Klik email prioritas dan lampirannya untuk mulai penyelidikan. Tombol Lewati dialog tetap memajukan penugasan. Dialog dapat diputar ulang; pengaturan volume Dialog karakter terpisah dari musik dan efek.
 5. Klik avatar NOVA untuk bantuan kontekstual, atau Apa artinya? untuk pengertian dan langkah praktik. Jurnal menyimpan materi dan riwayat percakapan yang sudah ditemui. Pada Level 2, cocokkan JFIF dengan referensi JPEG, isi empat byte (atau gunakan tombol referensi), buka foto, lalu catat bukti. Simulasi tidak mengubah file asli.
 
+## Baru di v1.5: Istilah Baru
+Saat istilah forensik pertama kali muncul (hash, disk image, IP privat, dll.), kartu "Istilah Baru" tampil sekali: ilustrasi animasi, kartu "Ibaratnya" yang bisa dibalik, Coba sendiri, dan Cek cepat. Bisa dilewati dengan Esc. Semua kartu tersimpan di Jurnal › Kamus. Matikan/nyalakan di Pengaturan. Detail: `docs/istilah-baru/README.md`.
+
 ## Supabase yang sudah ada
 - Jangan menjalankan ulang schema.sql atau 02_database_tambahan.sql jika sudah berhasil dibuat. Jangan menghapus data.
 - Untuk papan skor latihan online, jalankan isi `supabase/03_papan_skor_online.sql` di query baru pada SQL Editor. Fungsi ini mengembalikan nickname/skor/durasi pemain yang memilih tampil; tidak mengembalikan UUID/email. Skor berasal dari browser, bukan nilai resmi atau hasil anti-cheat.
