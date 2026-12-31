@@ -1,5 +1,12 @@
 # Naskah rekaman suara karakter (v2)
 
+> **Status terkini:** ke-60 baris di bawah ini SUDAH digenerate pakai suara AI
+> (ElevenLabs, Voice Design) — bukan lagi suara sintetis/robotic. Suara yang
+> dipakai: Aris = "suara laki 1", Hadi = "hadi", NOVA = "Ai nova" (voice milik
+> akun ElevenLabs tim, lihat `voice_id` di riwayat kerja). Dokumen ini tetap
+> disimpan sebagai opsi kalau suatu saat kelompok mau ganti ke rekaman aktor
+> sungguhan — nama file di bawah tetap sama persis, jadi tinggal menimpa ulang.
+
 Dokumen ini daftar SEMUA kalimat yang butuh suara asli, satu baris = satu file rekaman.
 Nama file di bawah PERSIS sama dengan yang sudah dipakai kode (`src/voices.js`), jadi rekaman
 baru tinggal MENIMPA file mp3 lama di folder yang sama (`assets/audio/dialog/`) — tidak perlu ubah kode sama sekali.
