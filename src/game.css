@@ -107,12 +107,14 @@ body.highcontrast{--text:#fff;--muted:#d2dce6;--line:#697d90}body.scanlines .wor
 .wa-text{font-size:.92rem;line-height:1.4;white-space:normal}
 .wa-time{align-self:flex-end;font-size:.68rem;color:#9fb0b5}
 @media(max-width:480px){.wabubble{max-width:90%}}
-/* Bungkus foto "ilustrasi" (warehouse.jpg) dengan grain/vignette/kontras supaya
-   terasa seperti foto HP murah yang kurang terang, bukan gambar vektor rapi. */
+/* Bungkus foto gudang (warehouse.jpg) dengan grain/vignette ringan supaya terasa
+   seperti foto HP malam hari, plus marker/tag anotasi area penting (plat). */
 .sim-photo{position:relative;overflow:hidden;border-radius:4px;border:1px solid var(--line);margin-bottom:.4rem;isolation:isolate}
-.sim-photo img{display:block;width:110%;margin:-3% 0 0 -5%;max-width:110%;filter:grayscale(.35) sepia(.12) saturate(.55) contrast(1.45) brightness(.6) blur(2.5px)}
-.sim-photo:before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 46% 42%,transparent 30%,#000d 92%);mix-blend-mode:multiply}
-.sim-photo:after{content:'';position:absolute;inset:-6%;z-index:1;pointer-events:none;opacity:.55;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sim-photo img{display:block;width:100%;filter:saturate(.8) contrast(1.05) brightness(.95)}
+.sim-photo:before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 46% 42%,transparent 55%,#000a 100%);mix-blend-mode:multiply}
+.sim-photo:after{content:'';position:absolute;inset:-6%;z-index:1;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sim-photo .marker{position:absolute;z-index:2;border:2px solid var(--amber);border-radius:50%;width:26%;height:19%;box-shadow:0 0 0 2000px #0005}
+.sim-photo .marker-tag{position:absolute;z-index:2;background:#1a1208ee;border:1px solid var(--amber);color:#ffd98a;font-family:Consolas,monospace;font-size:.78rem;padding:.25rem .5rem;border-radius:3px;white-space:nowrap}
 .exif-photo{width:100%;margin-bottom:.4rem}
 .cine-chrome{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;gap:.5rem;padding:7px 10px;font:.68rem Consolas,monospace;color:#cfe9d0;background:linear-gradient(#000c,transparent)}
 .cine-label{color:#ff8a8a}
