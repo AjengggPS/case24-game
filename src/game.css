@@ -40,3 +40,9 @@ body.highcontrast{--text:#fff;--muted:#d2dce6;--line:#697d90}body.scanlines .wor
 @keyframes cine-ring{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 .reduce .cine-warehouse.shake,.reduce .cine-ring{animation:none}
 @media(max-width:600px){.crt.cinematic{width:92vw;height:62vh}}
+
+/* Pemutar video umum (videoPlaceholder): dipakai di ending dan tahap lain yang
+   nanti dapat video asli. Masih penanda sementara (lihat .cine-placeholder). */
+.vid-wrap{position:relative;min-height:calc(100dvh - 55px);background:#000}
+.vid-frame{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end}
+.vid-skip{position:absolute;bottom:18px;right:18px;z-index:3}
