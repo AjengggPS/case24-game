@@ -17,7 +17,7 @@ body.highcontrast{--text:#fff;--muted:#d2dce6;--line:#697d90}body.scanlines .wor
 
 /* Laptop/desktop: biar tahap yang isinya panjang (kartu kasus, klasifikasi, chat,
    papan bukti, HEX) scroll di dalam panelnya sendiri, bukan menggulung seluruh halaman. */
-@media(min-width:781px){.os{height:calc(100dvh - 55px)}.inside{overflow-y:auto;max-height:100%}.aside{overflow-y:auto;max-height:100%}}
+@media(min-width:781px){.inside{max-height:calc(100dvh - 215px);overflow-y:auto}.aside{max-height:calc(100dvh - 160px);overflow-y:auto}}
 
 /* Sinematik pembukaan: diputar di dalam "layar" yang sama (gaya screenlife),
    seperti berkas video yang baru dipulihkan. Penanda sementara sampai ada video asli. */
