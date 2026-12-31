@@ -134,4 +134,5 @@ body.highcontrast{--text:#fff;--muted:#d2dce6;--line:#697d90}body.scanlines .wor
    nanti dapat video asli. Masih penanda sementara (lihat .cine-placeholder). */
 .vid-wrap{position:relative;min-height:calc(100dvh - 55px);background:#000}
 .vid-frame{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end}
+.cine-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.1) brightness(.85)}
 .vid-skip{position:absolute;bottom:18px;right:18px;z-index:3}
