@@ -1,4 +1,6 @@
-# CASE:24 v1.4 — Cerita, dialog suara, NOVA dan backend
+# CASE:24 v2.0 — Cerita, dialog suara, NOVA dan backend
+
+Lihat `README.md` untuk daftar lengkap yang baru di v2.0 (perbaikan bug, sinematik, kode yang dipecah, dll). Dokumen ini fokus ke Supabase dan deployment seperti sebelumnya.
 
 Paket ini adalah game lengkap mandiri. Jangan menimpa folder lama. Ekstrak ke folder baru (mis. D:\CASE24-v14), buka folder yang berisi package.json di VS Code. Database dan konfigurasi publik Supabase yang sudah dibuat tetap dipakai. Tidak perlu npm install.
 
