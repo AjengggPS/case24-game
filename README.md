@@ -1,13 +1,22 @@
-# CASE:24 v1.4 — Cerita, dialog suara, NOVA dan backend
+# CASE:24 v2.0 — Perbaikan bug, sinematik baru, dan kode yang dipecah
 
-Paket ini adalah game lengkap mandiri. Jangan menimpa folder lama. Ekstrak ke folder baru (mis. D:\CASE24-v14), buka folder yang berisi package.json di VS Code. Database dan konfigurasi publik Supabase yang sudah dibuat tetap dipakai. Tidak perlu npm install.
+Paket ini adalah game lengkap mandiri. Jangan menimpa folder lama. Ekstrak ke folder baru, buka folder yang berisi package.json di VS Code. Database dan konfigurasi publik Supabase yang sudah dibuat tetap dipakai. Tidak perlu npm install.
 
 ## Jalankan game
 1. Simpan progres versi lama ke cloud jika diperlukan. Hentikan server lama dengan Ctrl+C.
 2. Buka folder versi baru di VS Code. Jalankan `npm test`, kemudian `npm run dev`. Buka http://localhost:5173/ dan tekan Ctrl+F5.
 3. Aktifkan suara, pilih Kasus Baru, lalu konfirmasi. Kasus Baru mereset progres lokal akun aktif; simpanan cloud tidak ditimpa sampai kamu memilih menyimpan.
-4. Setelah dialog Aris, tunggu notifikasi ponsel dinas. Buka pesan suara Hadi, lanjutkan dialog hingga selesai, lalu buka NOVA OS. Klik email prioritas dan lampirannya untuk mulai penyelidikan. Tombol Lewati dialog tetap memajukan penugasan. Dialog dapat diputar ulang; pengaturan volume Dialog karakter terpisah dari musik dan efek.
-5. Klik avatar NOVA untuk bantuan kontekstual, atau Apa artinya? untuk pengertian dan langkah praktik. Jurnal menyimpan materi dan riwayat percakapan yang sudah ditemui. Pada Level 2, cocokkan JFIF dengan referensi JPEG, isi empat byte (atau gunakan tombol referensi), buka foto, lalu catat bukti. Simulasi tidak mengubah file asli.
+4. Opening sekarang sinematik ±30 detik (bisa dilewati kapan saja lewat tombol "Lewati opening"). Setelah itu, tunggu notifikasi ponsel dinas, buka pesan suara Hadi, lanjutkan dialog hingga selesai, lalu buka NOVA OS. Klik email prioritas dan lampirannya untuk mulai penyelidikan.
+5. Klik tombol "Tanya NOVA" untuk petunjuk tahap ini, penjelasan istilah, dan jalan pintas ke Jurnal (materi serta riwayat percakapan yang sudah ditemui). Dock di kiri cuma menampilkan aplikasi yang sudah pernah dibuka, bukan semuanya sekaligus. Pada Level 2, cocokkan JFIF dengan referensi JPEG, isi empat byte (atau gunakan tombol referensi), buka foto, lalu catat bukti. Simulasi tidak mengubah file asli.
+
+## Baru di v2.0 (lihat commit per fase untuk detail lengkap)
+- 6 bug yang sudah terbukti diperbaiki: checkpoint yang bisa mundur, timer tahap upload yang mati saat diulang atau bisa diakali dengan keluar-masuk menu, perintah terminal yang terlalu kaku soal huruf besar/kecil dan spasi, beberapa puzzle yang bisa lolos tanpa benar-benar dikerjakan (chat, CCTV, audio, kesimpulan), dan pilihan karantina yang sekarang benar-benar berarti.
+- Layar utama disederhanakan: dock hanya menampilkan aplikasi yang sudah dibuka, bantuan/istilah/jurnal digabung jadi satu tombol "Tanya NOVA", tombol Akun yang dobel di menu dihapus.
+- Layar laptop (1366×768 ke atas): tahap yang isinya panjang (kartu kasus, klasifikasi, chat, papan bukti, HEX) sekarang scroll di dalam panelnya sendiri. Layar HP (390×844 ke bawah): puzzle tampil duluan di layar pertama, bukan ketutup panel sisi.
+- Opening diganti sinematik ±30 detik yang bisa dilewati kapan saja (rekaman terakhir Mira, gudang, panggilan tak terjawab, lalu judul). Masih pakai gambar diam + animasi CSS sebagai penanda sementara, ditandai jelas di layar — lihat `docs/daftar-pengambilan-gambar.md` untuk video asli yang masih dibutuhkan.
+- `docs/naskah-rekaman-suara.md`: naskah rekaman lengkap (satu kalimat = satu nama file, sama persis dengan yang dipakai kode) untuk merekam suara asli Aris, NOVA, dan Hadi menggantikan suara sintetis yang sekarang.
+- Kode `src/game.js` yang dulu satu file besar sekarang dipecah jadi `src/data.js` (data & naskah), `src/engine.js` (mesin game), `src/stages.js` (isi tiap tahap), `src/app.js` (pemasangan akhir) — tanpa mengubah format simpanan, jadi progres lama tetap kebaca.
+- Tes regresi otomatis per bug: `npm run test:e2e` (lihat bagian Pengujian di bawah).
 
 ## Baru di v1.5: Istilah Baru
 Saat istilah forensik pertama kali muncul (hash, disk image, IP privat, dll.), kartu "Istilah Baru" tampil sekali: ilustrasi animasi, kartu "Ibaratnya" yang bisa dibalik, Coba sendiri, dan Cek cepat. Bisa dilewati dengan Esc. Semua kartu tersimpan di Jurnal › Kamus. Matikan/nyalakan di Pengaturan. Detail: `docs/istilah-baru/README.md`.
@@ -23,7 +32,13 @@ Saat istilah forensik pertama kali muncul (hash, disk image, IP privat, dll.), k
 ## Deployment (setelah pengujian lokal)
 `npm run build` menghasilkan dist/. Vercel: Framework Other, Build Command npm run build, Output Directory dist. Gunakan repository sendiri dan atur Site URL/Redirect URLs ke domain HTTPS deployment. Local storage localhost tidak ikut pindah ke domain baru; akun permanen dapat masuk kembali dan memuat cloud.
 
+## Pengujian
+- `npm test`: cek sintaks semua file JS (cepat, tanpa browser).
+- `npm run test:e2e`: tes regresi Playwright, satu per bug yang diperbaiki di v2.0 (lihat `tests/e2e.mjs`). Perlu Chromium + Playwright terpasang (`npm i -D playwright && npx playwright install chromium` kalau belum ada).
+- Playthrough penuh dari opening sampai Ending A, lewat setiap tahap secara nyata (bukan rekayasa save), sudah diverifikasi lewat Playwright di 1366×768; Ending B diverifikasi terpisah (lewat timeout sungguhan pada tes timer, dan tampilan layarnya dicek langsung). Alur dasar (menu → email → hash) juga dicek di ukuran HP 390×844.
+- Belum diuji: perangkat fisik sungguhan (semua pengujian di atas pakai Chromium headless dengan ukuran layar yang disamakan), dan simpan/muat cloud serta papan skor ke Supabase asli (perlu akun uji dan izin eksplisit sebelum dijalankan).
+
 ## Batas pengujian dan aset
-- 30 layar dapat dirender pada harness Chromium (kode/aset dimuat inline karena navigasi lokal dibatasi). Alur penugasan → email → hash, jalur salah/benar HEX, serta pemutaran klip MP3 lokal diperiksa. Login tautan email (permintaan), profil tamu, papan skor diuji dengan API simulasi. Belum diuji ke Supabase asli atau playthrough semua puzzle secara berurutan. Tidak ada perubahan langsung pada Supabase.
-- Dialog 60 MP3 sintetis bahasa Indonesia dengan karakter suara berbeda, bukan rekaman aktor. Foto/CCTV/alat adalah ilustrasi atau simulasi edukatif; waveform noise gate masih simulasi. Versi ini mempertahankan 30 layar dan fungsi v1.2/v1.3, bukan port satu-banding-satu seluruh detail dari proyek React awal.
+- 30 layar dapat dirender pada harness Chromium (kode/aset dimuat inline karena navigasi lokal dibatasi). Alur penugasan → email → hash, jalur salah/benar HEX, serta pemutaran klip MP3 lokal diperiksa. Login tautan email (permintaan), profil tamu, papan skor diuji dengan API simulasi. Belum diuji ke Supabase asli. Tidak ada perubahan langsung pada Supabase.
+- Dialog masih 60 MP3 sintetis bahasa Indonesia dengan karakter suara berbeda, bukan rekaman aktor — naskah untuk merekam suara asli sudah disiapkan di `docs/naskah-rekaman-suara.md`, tinggal menimpa file mp3 yang ada. Foto/CCTV/alat adalah ilustrasi atau simulasi edukatif; waveform noise gate masih simulasi. Video (opening, kedua ending) masih penanda sementara (gambar diam + CSS), lihat `docs/daftar-pengambilan-gambar.md`.
 - File SQL 03 perlu dijalankan untuk fungsi papan skor. Verifikasi keamanan, hasil pengiriman data, email, serta seluruh gameplay sebelum rilis kepada mitra.

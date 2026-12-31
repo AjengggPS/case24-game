@@ -1,4 +1,4 @@
-CASE:24 v1.4 — GAME LENGKAP
+CASE:24 v2.0 — GAME LENGKAP
 Ekstrak ke folder baru. Buka folder yang berisi package.json di VS Code.
 Terminal: npm test, lalu npm run dev. Buka http://localhost:5173/.
 Jika port 5173 dipakai, hentikan server lama dahulu (Ctrl+C di terminal lama).
